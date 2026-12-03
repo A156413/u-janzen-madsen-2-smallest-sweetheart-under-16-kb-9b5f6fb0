@@ -28,7 +28,10 @@ else:
  except:c={}
  o=None
 try:a=R(c)
-except:a={'reply':'Hey, yay! I am here.','remember':[]}
+except:
+ try:n=c.get('name')or'friend';m=M.get(c.get('mood'),'yay')
+ except:n='friend';m='yay'
+ a={'reply':'%s, %s! I am here.'%(n,m),'remember':[]}
 t=json.dumps(a,ensure_ascii=False)
 if o:os.makedirs('/output',exist_ok=True);open(o,'w',encoding='utf-8').write(t+'\n')
 else:sys.stdout.write(t+'\n')
